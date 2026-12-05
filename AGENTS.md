@@ -1,34 +1,13 @@
-# BranchOps Repo Agency Instructions
+# Holdings site contributor and agent instructions
 
-Primary agency: Website / Growth / Intake Agency.
+This repository contains the public-facing corporate site and inquiry intake implementation. Keep work focused on accurate public content, accessible navigation, reliable inquiry capture and secure administration.
 
-This repository participates in the BranchOps Codex Agency Operating System.
+## Execution
+- Inspect current code, open issues and pull requests before editing. Use the smallest appropriate authorized change and test it.
+- Use relevant expertise directly; independent review is required where existing security, legal or release gates require it. A handoff is needed only for a real transfer of responsibility.
+- Preserve existing route ownership, intake contracts, protected admin routes and public/private boundaries. Do not publish private operating records, personal data, secrets or unsupported entity, ownership or product claims.
+- Use focused review branches. No direct default-branch commits, automatic merges, production deployments or database migrations without the applicable owner approval.
+- Validate using `npm run build` and `npm run test`; follow the README's guarded deploy commands only with authorization. If unable to run checks, report the limitation rather than claiming a pass.
+- Report the actual change, files, commit/PR, checks, remaining risks and deployment status. Do not claim work completed or live based solely on a plan or a branch.
 
-## Operating Rule
-Every Codex task in this repo must route work through real departments, name the roles involved, perform review, and produce a handoff before the job is considered complete.
-
-## Required Final Response
-Every final Codex response must include:
-1. Objective
-2. Classification
-3. Primary Agency
-4. Departments / Roles Involved table
-5. Work Completed
-6. Files Changed
-7. Validation Performed
-8. Risks / Compliance Notes
-9. Source-of-Truth Updates Needed
-10. Executive Review Board Decision: APPROVE / REVISE / BLOCK / ESCALATE
-11. Handoff
-12. Next Executable Codex Prompt
-
-## Review Gate
-No task is complete unless the Executive Review Board decision is included.
-
-## Source-of-Truth Gate
-Every task must state whether Airtable, Notion, GitHub, Cloudflare, Stripe, Mailchimp, or another system needs an update.
-
-## Department Routing
-Always name the specific departments and roles involved. Do not say only: the agency handled it.
-
-See docs/BRANCHOPS_REPO_OPERATING_PACK.md for the full department roster, templates, handoff rules, and prompt library.
+See [README.md](README.md) for the repository's runtime and validation commands.

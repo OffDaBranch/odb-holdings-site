@@ -29,17 +29,17 @@ Maintain a modular public-facing holdings site for Branch Off Holdings with a cl
 - `tests/intake.test.ts`: Worker-level intake API tests with fake D1
 - `wrangler.jsonc`: Cloudflare Workers static asset and intake API deployment configuration with an isolated public asset directory and a dedicated `preview` environment
 - `scripts/validate_site.mjs`: repository validation for route coverage, shared assets, and deployment-critical metadata
-- `.github/workflows/validate-site.yml`: CI guardrail for every push and pull request
+- `.github/workflows/validate-site.yml`: CI guardrail for configured push branches and pull requests
 
 ## Execution Steps
 
 1. Edit the route that owns the content you want to change under `public/` instead of expanding the homepage.
 2. For new entity or category routes, add a directory route such as `public/companies/<entity>/index.html` or `public/assets/<category>/index.html`.
 3. Link the new route from its parent overview page and from any relevant homepage preview card.
-4. Extend `scripts/validate_site.py` so the new route is required and checked.
-5. Run `npm run build` and `npm run test` before committing.
-6. Deploy branch validation to the isolated preview Worker with `npx --yes wrangler deploy --env preview`.
-7. Deploy production intentionally with `npx --yes wrangler deploy --env ""` only after merge-ready review.
+4. Extend `scripts/validate_site.mjs` so the new route is required and checked.
+5. Run `npm run build` and `npm run test` before committing; if local execution is unavailable, report that and verify the PR checks.
+6. For deployment validation use `npm run deploy:dry-run` when the environment supports it. Preview deployment requires explicit authorization; use `npm run deploy:preview` to generate configuration and check D1 bindings before deploying.
+7. Production deployment requires separate owner approval after review; use `npm run deploy:production` to generate configuration and check D1 bindings. Passing CI or merging is not deployment authorization.
 8. Keep shared styling in `public/styles.css` and shared behavior in `public/site.js`.
 9. Keep deployment configuration in `wrangler.jsonc`.
 10. Keep the intake module extractable under `src/features/intake`; do not split it into a standalone SaaS repo until the website-integrated version proves useful.
@@ -55,7 +55,7 @@ Maintain a modular public-facing holdings site for Branch Off Holdings with a cl
 ## Optimization
 
 - Route-based structure gives the holdings model room to scale into deeper company, asset, or licensing pages without redesigning the site again.
-- Nested entity and category routes are already live, so future expansions can follow a proven directory pattern instead of introducing a second architecture.
+- Nested entity and category routes are implemented in the repository; confirm live availability separately. Future expansions can follow the directory pattern without introducing a second architecture.
 - Shared CSS and JS keep the static site maintainable without adding framework dependencies.
 - Cloudflare clean URL handling lets directory routes behave like `/about`, `/companies`, `/assets`, `/licensing`, and `/contact` while keeping repo internals outside the public asset surface.
 - The dedicated preview environment lets branch deploys use `odb-holdings-site-preview` instead of mutating the live production worker during review.
